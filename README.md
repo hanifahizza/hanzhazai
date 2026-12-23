@@ -5,8 +5,11 @@ Website statis HTML, CSS, dan JavaScript tanpa proses build atau dependency pack
 ## Aset
 
 - CV: `assets/documents/CV_Nur_Hanifah_Izzati.pdf` (tambahkan file ini sebelum deploy agar tombol unduh CV berfungsi).
+- Foto profil: `assets/images/profile/profil.jpeg` (sudah dikonfigurasi di `js/data/content.js`).
 - Logo pendidikan dan bendera: `assets/images/education/` dan `assets/images/flags/`.
-- Foto portfolio dan sertifikat dapat ditambahkan melalui data di `js/data/projects.js` dan `js/data/content.js`.
+- Galeri foto: tambahkan `galeri1.jpg` sampai `galeri8.jpg` langsung ke `assets/images/`; path-nya sudah terhubung di section Gallery.
+- Nama dan lokasi dua gambar untuk masing-masing proyek sudah disiapkan di `js/data/projects.js`; tambahkan file dengan nama yang tercantum di `assets/images/projects/README.md`.
+- Gambar sertifikat juga sudah dikonfigurasi di `js/data/content.js`; tambahkan file sesuai nama di `assets/images/certificates/README.md`.
 
 ## Deploy ke Vercel
 

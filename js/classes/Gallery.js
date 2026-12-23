@@ -3,6 +3,11 @@ class ImageSlider {
     const t = lang.t, n = images.length || 1;
     root.className = "slider";
     root.innerHTML = `<div class="slides" tabindex="0">${(images.length ? images : [""]).map((src, i) => `<div class="slide">${src ? `<img src="${src}" alt="${i + 1}" loading="lazy" draggable="false">` : `<span>${t("noimg")}</span>`}</div>`).join("")}</div><div class="ctrl"></div>`;
+    $$(".slide img", root).forEach(img => img.addEventListener("error", () => {
+      const placeholder = document.createElement("span");
+      placeholder.textContent = t("noimg");
+      img.replaceWith(placeholder);
+    }, { once:true }));
     const track = $(".slides", root), ctrl = $(".ctrl", root);
     if (n > 1) {
       ctrl.innerHTML = `<button class="btn" data-step="-1">‹ ${t("prev")}</button>${images.map((_, i) => `<button class="dot" data-go="${i}" aria-label="${i + 1}"></button>`).join("")}<b></b><button class="btn" data-step="1">${t("next")} ›</button>`;
@@ -20,7 +25,11 @@ class ImageSlider {
     track.addEventListener("pointerup", e => { const img = !moved && document.elementFromPoint(e.clientX, e.clientY); if (img?.tagName === "IMG") img.style.setProperty("--z", img.style.getPropertyValue("--z") > 1 ? 1 : 2); });
     this.key = e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(index() - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(index() + 1); } };
     this.zoom = f => { const img = $$(".slide", track)[index()]?.querySelector("img"); if (img) img.style.setProperty("--z", Math.min(3, Math.max(1, +(img.style.getPropertyValue("--z") || 1) + f))); };
-    requestAnimationFrame(() => go(start));
+    requestAnimationFrame(() => {
+      track.classList.add("drag");
+      go(start);
+      requestAnimationFrame(() => track.classList.remove("drag"));
+    });
   }
 }
 class Popup {
@@ -31,6 +40,7 @@ class Popup {
     dialog.onkeydown = e => this.slider?.key(e);
   }
   show(html, images, start){
+    this.el.classList.remove("gallery-lightbox");
     this.el.innerHTML = `<button class="btn close" data-close>${this.lang.t("close").toUpperCase()} ✕</button><div></div>${html}`;
     this.el.showModal(); document.body.style.overflow = "hidden";
     this.slider = new ImageSlider(this.el.children[1], images, this.lang, start);
@@ -45,5 +55,11 @@ class CertificateViewer extends Popup {
     // Judul mengikuti daftar berurutan di bawah gambar
     this.show(`<div class="ctrl"><button class="btn" data-zoom="-.5">Zoom −</button><button class="btn" data-zoom=".5">Zoom +</button></div><ol>${list.map(c => `<li>${this.lang.t(c.title)} — ${c.by}, ${c.year}</li>`).join("")}</ol>`, list.map(c => c.image), i);
     $$("[data-zoom]", this.el).forEach(b => b.onclick = () => this.slider.zoom(+b.dataset.zoom));
+  }
+}
+class GalleryViewer extends Popup {
+  open(images, start){
+    this.show("", images, start);
+    this.el.classList.add("gallery-lightbox");
   }
 }

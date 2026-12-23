@@ -1,8 +1,8 @@
 class AnimationController {
   constructor(){ this.initialized = false; this.revealObserver = null; }
-  split(el){ let i = 0; el.setAttribute("aria-label", el.textContent); el.innerHTML = el.textContent.split(" ").map(w => `<span class="word" aria-hidden="true">${[...w].map(c => `<span class="ch" style="animation-delay:${300 + i++ * 25}ms">${c}</span>`).join("")}</span>`).join(" "); }
+  split(el){ let i = 0; const text = el.textContent.trim(); el.setAttribute("aria-label", text.replace(/\s+/g, " ")); el.innerHTML = text.split("\n").map(line => line.split(" ").map(w => `<span class="word" aria-hidden="true">${[...w].map(c => `<span class="ch" style="animation-delay:${300 + i++ * 25}ms">${c}</span>`).join("")}</span>`).join(" ")).join("<br>"); }
   reveal(){
-    const targets = $$("main section > h1, main section > h2, main section > .hero-content, main section > figure, main section > .chips, main section > .contact, main section .education-card, main section .timeline > li, main section .grid > .card, main section .language-card, main section .card");
+    const targets = $$("main section > h1, main section > h2, main section > .hero-content, main section > figure, main section > .chips, main section > .contact, main section .education-card, main section .timeline > li, main section .grid > .card, main section .language-card, main section .gallery-item, main section .card");
     const grouped = new Map();
     targets.forEach(target => {
       const section = target.closest("section");

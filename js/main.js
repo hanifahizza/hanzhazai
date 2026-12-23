@@ -3,6 +3,7 @@
   // Satu dialog dipakai bergantian: handler dipasang saat dibuka
   const popup = Type => ({ open: (...a) => new Type(dialog, lang).open(...a) });
   const projects = new ProjectManager(lang, popup(ProjectModal)), certs = new CertificateManager(lang, popup(CertificateViewer));
+  const gallery = new GalleryManager(popup(GalleryViewer), lang);
   const render = () => {
     const t = lang.t;
     lang.apply();
@@ -11,7 +12,7 @@
     $("#timeline").innerHTML = DATA.experience.map(([o, r, pts]) => `<li class="card reveal"><h3>${o}</h3><b>${r}</b><ul>${pts.map(p => `<li>${t(p)}</li>`).join("")}</ul></li>`).join("");
     $("#skillGrid").innerHTML = DATA.skills.map(([icon, name, items]) => `<article class="card reveal"><i data-lucide="${icon}"></i><h3>${t(name)}</h3><ul class="chips">${items.map(x => `<li>${t(x)}</li>`).join("")}</ul></article>`).join("");
     $("#awards").innerHTML = DATA.awards.map(([n, d]) => `<article class="card reveal"><i data-lucide="medal"></i><h3>${n}</h3><p>${t(d)}</p></article>`).join("");
-    projects.render(); certs.render();
+    projects.render(); certs.render(); gallery.render();
     anim.split($("#title")); anim.reveal(); window.lucide?.createIcons();
   };
   $("#track").innerHTML = `<span>${DATA.marquee}</span>`.repeat(8);
